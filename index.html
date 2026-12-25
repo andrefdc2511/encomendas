@@ -82,7 +82,7 @@ textarea{resize:vertical;min-height:84px}
 <svg viewBox="0 0 180 150" aria-hidden="true"><path d="M14 150V12h152v138" fill="none" stroke="#1b1a17" stroke-width="10"/><path d="M14 40h152" stroke="#1b1a17" stroke-width="6"/><path d="M76 26h32v28l-10 12H86L76 54z" fill="#1546d8"/><path d="M98 26h10v28l-10 12z" fill="#0d2f9c"/><g stroke-linecap="round" stroke-width="8"><path d="M66 134h52M58 125h68M54 116h76M54 107h76M58 98h68M66 89h52M72 80h26" stroke="#fff"/><path d="M112 134h6M116 125h10M118 116h12M118 107h12M116 98h10M110 89h8" stroke="#e2dccb"/></g><path d="M30 143h124" stroke="#1b1a17" stroke-width="7"/></svg></div></header>
 <main class="w"><div id="tabs"><button id="t-ped" data-t="ped" aria-pressed="true">Encomendas</button><button id="t-ven" data-t="ven" aria-pressed="false">Vendas</button><button id="t-pre" data-t="pre" aria-pressed="false">Orçamento</button><button id="t-cop" data-t="cop" aria-pressed="false">Cópia</button></div><p id="hint" hidden>Antes de cadastrar: toque em Compartilhar, depois em Adicionar à Tela de Início, e use sempre pelo ícone. O que for cadastrado aqui no navegador não aparece lá.</p><p id="msg" role="status">Carregando encomendas…</p>
 <section id="vendas" aria-label="Vendas" hidden><div class="nums"><div><b id="vq">–</b><span id="vql">impressões vendidas</span></div><div><b id="vt">–</b>faturamento total</div></div><h2>Faturamento por mês</h2><p class="note">Conta só o que já foi pago, no mês do pagamento.</p><ul id="vm"></ul></section>
-<section id="preco" aria-label="Orçamento" hidden><div class="three"><label>Peso (g)<input id="cpeso" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Horas<input id="choras" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Minutos<input id="cmin" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
+<section id="preco" aria-label="Orçamento" hidden><div class="three"><label>Peso (g)<input id="cpeso" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Horas<input id="choras" inputmode="decimal" autocomplete="off" placeholder="6.9"></label><label>Minutos<input id="cmin" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
 <div id="luc" class="luc" role="group" aria-label="Lucro"><button data-l="50" aria-pressed="true">Lucro 50%</button><button data-l="100" aria-pressed="false">Lucro 100%</button></div>
 <div aria-live="polite"><div id="pf">R$ –</div><p id="pd"></p></div>
 <button class="pri" id="cuse" style="min-height:52px" disabled>Criar encomenda com este preço</button>
@@ -96,7 +96,7 @@ textarea{resize:vertical;min-height:84px}
 <label>Cliente<input id="cliente" maxlength="80" autocomplete="off" placeholder="Nome do cliente"></label>
 <label>O que vai imprimir<textarea id="item" maxlength="1000" placeholder="Peça, cor, tamanho, quantidade…"></textarea></label>
 <div class="pick" id="pick"><img id="prev" alt="Foto escolhida" hidden><input id="file" type="file" accept="image/*"><label class="btn" for="file" id="fl">Colocar foto</label><button type="button" id="rm" class="danger" hidden>Tirar foto</button></div>
-<div class="three"><label>Peso (g)<input id="peso" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Horas<input id="horas" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Minutos<input id="minutos" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
+<div class="three"><label>Peso (g)<input id="peso" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Horas<input id="horas" inputmode="decimal" autocomplete="off" placeholder="6.9"></label><label>Minutos<input id="minutos" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
 <div id="flu" class="luc" role="group" aria-label="Como definir o valor"><button type="button" data-l="50">Lucro 50%</button><button type="button" data-l="100">Lucro 100%</button><button type="button" data-l="0">Outro valor</button></div>
 <div class="two"><label>Quantidade<input id="qtd" inputmode="numeric" autocomplete="off" maxlength="5"></label><label>Valor total (R$)<input id="valor" inputmode="decimal" autocomplete="off" placeholder="0,00"></label></div><div class="two"><label>Prazo de entrega<input id="prazo" type="date"></label><label id="pl">Pago em<input id="pagoEm" type="date"></label></div>
 <p class="note" id="fd" aria-live="polite"></p>
@@ -194,8 +194,8 @@ $('bc').onclick=()=>$('big').close();
 $('fs').onclick=e=>{const f=e.target.closest('button')?.dataset.f;if(f){filt=f;try{localStorage.setItem('filtro',f)}catch{}render()}};
 $('q').oninput=render;document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 render();
-// Cálculo de preço. Vírgula ou ponto valem como separador decimal.
-const num=v=>{v=v.trim();if(!v)return 0;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');return /^(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
+// Cálculo de preço. Vírgula ou ponto valem como separador decimal; aceita a unidade junto (6.9h, 85g, 30min).
+const num=v=>{v=v.trim().replace(/\s*(h|g|m|min)$/i,'');if(!v)return 0;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');return /^(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
 const cfg={g:.17,h:2,f:13};let lucro=50,preco=0;
 try{const c=JSON.parse(localStorage.getItem('config-preco'));for(const k in cfg)if(Number.isFinite(c?.[k])&&c[k]>=0)cfg[k]=c[k]}catch{}
 // O 1e-9 evita que um erro de casa decimal suba o preço para o próximo múltiplo.
