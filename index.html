@@ -62,7 +62,7 @@ textarea{resize:vertical;min-height:84px}
 .danger{color:var(--red);font-weight:600}
 #err{color:var(--red);margin:0}
 #big{background:none;margin:auto;width:auto}#big img{display:block;max-width:94vw;max-height:80vh;border-radius:14px}#big button{background:var(--bg);width:100%;margin-top:8px}
-#tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin-top:16px}
+#tabs{display:grid;grid-template-columns:repeat(4,auto);gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin-top:16px}
 #tabs button{font-weight:600;color:var(--mut)}#tabs button[aria-pressed=true]{background:var(--blue);color:var(--onblue)}
 #vendas{padding:22px 0 48px}
 .nums{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px}
@@ -70,12 +70,22 @@ textarea{resize:vertical;min-height:84px}
 #vendas h2{font-size:22px;margin:30px 0 4px}#vendas ul{list-style:none;margin:0;padding:0}#vendas li{padding:14px 0;border-bottom:1px solid var(--line)}
 #vendas li b{font-size:19px}.bar{height:14px;border-radius:4px;background:var(--soft);margin:7px 0 5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
 .note{color:var(--mut);font-size:15px;margin:0}
-#copia{padding:22px 0 48px;display:grid;gap:14px;max-width:560px}#copia h2{font-size:22px;margin:8px 0 0}#copia p{margin:0}#copia button{padding:10px 16px;min-height:52px}#rf{display:none}#hint{background:var(--sun);color:#1b1a17;border-radius:12px;padding:12px 14px;margin:12px 0 0}
+#copia{padding:22px 0 48px;display:grid;gap:14px;max-width:560px}#copia h2{font-size:22px;margin:8px 0 0}#copia p{margin:0}#copia button{padding:10px 16px;min-height:52px}#rf{display:none}
+#preco{padding:22px 0 48px;display:grid;gap:18px;max-width:560px}#preco input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:11px 13px;font-size:16px;font-weight:400}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+#luc{display:grid;grid-template-columns:1fr 1fr;gap:8px}#luc button{border:1.5px solid var(--line);min-height:52px;font-weight:600;color:var(--mut)}#luc button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+#pf{font-size:clamp(52px,17vw,84px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}#pd{color:var(--mut);margin:8px 0 0}
+#preco summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--blue);cursor:pointer}#preco summary::before{content:"+";width:20px}#preco details[open] summary::before{content:"–"}#cg{display:grid;gap:12px}#ce{color:var(--red);margin:0}#hint{background:var(--sun);color:#1b1a17;border-radius:12px;padding:12px 14px;margin:12px 0 0}
 </style></head><body>
 <header><div class="w"><div><h1>Encomendas 3D</h1><div id="tot">R$ –</div><p id="sub">a receber</p></div>
 <svg viewBox="0 0 180 150" aria-hidden="true"><path d="M14 150V12h152v138" fill="none" stroke="#1b1a17" stroke-width="10"/><path d="M14 40h152" stroke="#1b1a17" stroke-width="6"/><path d="M76 26h32v28l-10 12H86L76 54z" fill="#1546d8"/><path d="M98 26h10v28l-10 12z" fill="#0d2f9c"/><g stroke-linecap="round" stroke-width="8"><path d="M66 134h52M58 125h68M54 116h76M54 107h76M58 98h68M66 89h52M72 80h26" stroke="#fff"/><path d="M112 134h6M116 125h10M118 116h12M118 107h12M116 98h10M110 89h8" stroke="#e2dccb"/></g><path d="M30 143h124" stroke="#1b1a17" stroke-width="7"/></svg></div></header>
-<main class="w"><div id="tabs"><button id="t-ped" data-t="ped" aria-pressed="true">Encomendas</button><button id="t-ven" data-t="ven" aria-pressed="false">Vendas</button><button id="t-cop" data-t="cop" aria-pressed="false">Cópia</button></div><p id="hint" hidden>Antes de cadastrar: toque em Compartilhar, depois em Adicionar à Tela de Início, e use sempre pelo ícone. O que for cadastrado aqui no navegador não aparece lá.</p><p id="msg" role="status">Carregando encomendas…</p>
+<main class="w"><div id="tabs"><button id="t-ped" data-t="ped" aria-pressed="true">Encomendas</button><button id="t-ven" data-t="ven" aria-pressed="false">Vendas</button><button id="t-pre" data-t="pre" aria-pressed="false">Preço</button><button id="t-cop" data-t="cop" aria-pressed="false">Cópia</button></div><p id="hint" hidden>Antes de cadastrar: toque em Compartilhar, depois em Adicionar à Tela de Início, e use sempre pelo ícone. O que for cadastrado aqui no navegador não aparece lá.</p><p id="msg" role="status">Carregando encomendas…</p>
 <section id="vendas" aria-label="Vendas" hidden><div class="nums"><div><b id="vq">–</b><span id="vql">impressões vendidas</span></div><div><b id="vt">–</b>faturamento total</div></div><h2>Faturamento por mês</h2><p class="note">Conta só o que já foi pago, no mês do pagamento.</p><ul id="vm"></ul></section>
+<section id="preco" aria-label="Cálculo de preço" hidden><div class="three"><label>Peso (g)<input id="cpeso" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Horas<input id="choras" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Minutos<input id="cmin" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
+<div id="luc" role="group" aria-label="Lucro"><button data-l="50" aria-pressed="true">Lucro 50%</button><button data-l="100" aria-pressed="false">Lucro 100%</button></div>
+<div aria-live="polite"><div id="pf">R$ –</div><p id="pd"></p></div>
+<button class="pri" id="cuse" style="min-height:52px" disabled>Criar encomenda com este preço</button>
+<details><summary>Configurações</summary><div id="cg"><label>Preço por grama (R$)<input id="cfg-g" inputmode="decimal" autocomplete="off"></label><label>Preço por hora (R$)<input id="cfg-h" inputmode="decimal" autocomplete="off"></label><label>Valor fixo por impressão (R$)<input id="cfg-f" inputmode="decimal" autocomplete="off"></label><p id="ce" role="alert" hidden></p></div></details></section>
 <section id="copia" aria-label="Cópia de segurança" hidden><h2>Cópia de segurança</h2><p>As encomendas ficam guardadas só neste aparelho. Salve uma cópia toda semana no iCloud Drive ou mande para alguém da família.</p><p class="note" id="bk"></p><button class="pri" id="exp">Salvar cópia</button><h2>Recuperar uma cópia</h2><p>Traz de volta as encomendas da cópia. As que você cadastrou depois dela continuam aqui.</p><input type="file" id="rf"><button class="btn" id="imp" style="justify-content:center">Escolher arquivo</button><p id="bm" role="status" hidden></p></section>
 <div id="ped"><div class="tools"><input id="q" type="search" placeholder="Buscar cliente ou peça" aria-label="Buscar cliente ou peça"><div id="fs"></div></div>
 <div id="empty" hidden><b id="e1"></b><span id="e2"></span></div><section id="list" class="" aria-label="Encomendas"></section></div></main>
@@ -131,7 +141,7 @@ function vendas(){const v=all.filter(o=>o.pago),m={};let q=0,t=0;
   while(iso(d).slice(0,7)>=ks[0]){const k=iso(d).slice(0,7),x=m[k]||{q:0,t:0},n=d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
    rows.push(`<li><div class="row"><span>${n[0].toUpperCase()+n.slice(1)}</span><b>${money(x.t)}</b></div><div class="bar"><i style="width:${x.t/max*100}%"></i></div><span class="note">${pecas(x.q)}</span></li>`);d=new Date(d.getFullYear(),d.getMonth()-1,1)}}
  $('vm').innerHTML=rows.join('')||'<li>Nenhuma venda paga ainda. Marque uma encomenda como Pago e ela aparece aqui.</li>'}
-$('tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;tab=t;$('ped').hidden=$('add').hidden=t!=='ped';$('vendas').hidden=t!=='ven';$('copia').hidden=t!=='cop';for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.t===t)};
+$('tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;tab=t;$('ped').hidden=$('add').hidden=t!=='ped';$('vendas').hidden=t!=='ven';$('copia').hidden=t!=='cop';$('preco').hidden=t!=='pre';for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.t===t)};
 function showPhoto(){if(url)URL.revokeObjectURL(url);url=photo.blob?URL.createObjectURL(photo.blob):'';const s=url||okId(photo.id);$('prev').hidden=$('rm').hidden=!s;if(url){delete $('prev').dataset.p;$('prev').src=url}else if(s){$('prev').removeAttribute('src');$('prev').dataset.p=s;pics($('dlg'))}$('fl').textContent=s?'Trocar foto':'Colocar foto'}
 const err=t=>{$('err').textContent=t||'';$('err').hidden=!t};
 function open(o,vals){editing=o?.id||null;sure=false;err();photo={id:o?.foto||'',blob:null};
@@ -168,6 +178,25 @@ $('bc').onclick=()=>$('big').close();
 $('fs').onclick=e=>{const f=e.target.closest('button')?.dataset.f;if(f){filt=f;try{localStorage.setItem('filtro',f)}catch{}render()}};
 $('q').oninput=render;document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
 render();
+// Cálculo de preço. Vírgula ou ponto valem como separador decimal.
+const num=v=>{v=v.trim();if(!v)return 0;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');return /^(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
+const cfg={g:.17,h:2,f:13};let lucro=50,preco=0;
+try{const c=JSON.parse(localStorage.getItem('config-preco'));for(const k in cfg)if(Number.isFinite(c?.[k])&&c[k]>=0)cfg[k]=c[k]}catch{}
+function calc(){
+ const peso=num($('cpeso').value),tempo=num($('choras').value)+num($('cmin').value)/60;preco=0;
+ if(peso>0&&tempo>0){
+  const custo=peso*cfg.g+tempo*cfg.h+cfg.f;
+  // O 1e-9 evita que um erro de casa decimal suba o preço para o próximo múltiplo.
+  preco=Math.ceil(custo*(1+lucro/100)/5-1e-9)*500;
+  const c=Math.round(custo*100);$('pd').textContent=`Custo ${money(c)} · Lucro ${money(preco-c)}`;
+ }else $('pd').textContent=Number.isNaN(peso+tempo)?'Use só números. Exemplo: 85,5':'Preencha o peso e o tempo do Bambu Studio.';
+ $('pf').textContent=preco?money(preco):'R$ –';$('cuse').disabled=!preco}
+for(const i of['cpeso','choras','cmin'])$(i).oninput=calc;
+$('luc').onclick=e=>{const l=e.target.closest('button')?.dataset.l;if(!l)return;lucro=+l;for(const b of $('luc').children)b.setAttribute('aria-pressed',b.dataset.l===l);calc()};
+for(const k in cfg){const i=$('cfg-'+k);i.value=String(cfg[k]).replace('.',',');i.oninput=()=>{const n=i.value.trim()?num(i.value):NaN;$('ce').hidden=!Number.isNaN(n);if(Number.isNaN(n)){$('ce').textContent='Valor inválido. Continuo usando '+String(cfg[k]).replace('.',',')+'.';return}cfg[k]=n;try{localStorage.setItem('config-preco',JSON.stringify(cfg))}catch{}calc()};
+ i.onblur=()=>{i.value=String(cfg[k]).replace('.',',');$('ce').hidden=true}}
+$('cuse').onclick=()=>{$('t-ped').click();open(null,{cliente:'',item:'',valor:(preco/100).toFixed(2).replace('.',','),prazo:'',qtd:1,pagoEm:''})};
+calc();
 const idb=new Promise((ok,no)=>{const q=indexedDB.open('encomendas3d',1);q.onupgradeneeded=()=>{q.result.createObjectStore('encomendas',{keyPath:'id'});q.result.createObjectStore('fotos',{keyPath:'id'})};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 idb.catch(()=>{});
 // Uma transação; só resolve quando os dados estão gravados.
