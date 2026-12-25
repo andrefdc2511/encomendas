@@ -73,16 +73,17 @@ textarea{resize:vertical;min-height:84px}
 #copia{padding:22px 0 48px;display:grid;gap:14px;max-width:560px}#copia h2{font-size:22px;margin:8px 0 0}#copia p{margin:0}#copia button{padding:10px 16px;min-height:52px}#rf{display:none}
 #preco{padding:22px 0 48px;display:grid;gap:18px;max-width:560px}#preco input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:11px 13px;font-size:16px;font-weight:400}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
-#luc{display:grid;grid-template-columns:1fr 1fr;gap:8px}#luc button{border:1.5px solid var(--line);min-height:52px;font-weight:600;color:var(--mut)}#luc button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.luc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.luc button{border:1.5px solid var(--line);min-height:52px;font-weight:600;color:var(--mut)}.luc button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
 #pf{font-size:clamp(52px,17vw,84px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}#pd{color:var(--mut);margin:8px 0 0}
-#preco summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--blue);cursor:pointer}#preco summary::before{content:"+";width:20px}#preco details[open] summary::before{content:"–"}#cg{display:grid;gap:12px}#ce{color:var(--red);margin:0}#hint{background:var(--sun);color:#1b1a17;border-radius:12px;padding:12px 14px;margin:12px 0 0}
+#preco summary{min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--blue);cursor:pointer}#preco summary::before{content:"+";width:20px}#preco details[open] summary::before{content:"–"}#cg{display:grid;gap:12px}#ce{color:var(--red);margin:0}#flu{grid-template-columns:repeat(3,minmax(0,1fr))}#flu button{padding:4px;line-height:1.15}
+@media(max-width:480px){#tabs button{font-size:14.5px;padding:0 3px}}#hint{background:var(--sun);color:#1b1a17;border-radius:12px;padding:12px 14px;margin:12px 0 0}
 </style></head><body>
 <header><div class="w"><div><h1>Encomendas 3D</h1><div id="tot">R$ –</div><p id="sub">a receber</p></div>
 <svg viewBox="0 0 180 150" aria-hidden="true"><path d="M14 150V12h152v138" fill="none" stroke="#1b1a17" stroke-width="10"/><path d="M14 40h152" stroke="#1b1a17" stroke-width="6"/><path d="M76 26h32v28l-10 12H86L76 54z" fill="#1546d8"/><path d="M98 26h10v28l-10 12z" fill="#0d2f9c"/><g stroke-linecap="round" stroke-width="8"><path d="M66 134h52M58 125h68M54 116h76M54 107h76M58 98h68M66 89h52M72 80h26" stroke="#fff"/><path d="M112 134h6M116 125h10M118 116h12M118 107h12M116 98h10M110 89h8" stroke="#e2dccb"/></g><path d="M30 143h124" stroke="#1b1a17" stroke-width="7"/></svg></div></header>
-<main class="w"><div id="tabs"><button id="t-ped" data-t="ped" aria-pressed="true">Encomendas</button><button id="t-ven" data-t="ven" aria-pressed="false">Vendas</button><button id="t-pre" data-t="pre" aria-pressed="false">Preço</button><button id="t-cop" data-t="cop" aria-pressed="false">Cópia</button></div><p id="hint" hidden>Antes de cadastrar: toque em Compartilhar, depois em Adicionar à Tela de Início, e use sempre pelo ícone. O que for cadastrado aqui no navegador não aparece lá.</p><p id="msg" role="status">Carregando encomendas…</p>
+<main class="w"><div id="tabs"><button id="t-ped" data-t="ped" aria-pressed="true">Encomendas</button><button id="t-ven" data-t="ven" aria-pressed="false">Vendas</button><button id="t-pre" data-t="pre" aria-pressed="false">Orçamento</button><button id="t-cop" data-t="cop" aria-pressed="false">Cópia</button></div><p id="hint" hidden>Antes de cadastrar: toque em Compartilhar, depois em Adicionar à Tela de Início, e use sempre pelo ícone. O que for cadastrado aqui no navegador não aparece lá.</p><p id="msg" role="status">Carregando encomendas…</p>
 <section id="vendas" aria-label="Vendas" hidden><div class="nums"><div><b id="vq">–</b><span id="vql">impressões vendidas</span></div><div><b id="vt">–</b>faturamento total</div></div><h2>Faturamento por mês</h2><p class="note">Conta só o que já foi pago, no mês do pagamento.</p><ul id="vm"></ul></section>
-<section id="preco" aria-label="Cálculo de preço" hidden><div class="three"><label>Peso (g)<input id="cpeso" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Horas<input id="choras" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Minutos<input id="cmin" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
-<div id="luc" role="group" aria-label="Lucro"><button data-l="50" aria-pressed="true">Lucro 50%</button><button data-l="100" aria-pressed="false">Lucro 100%</button></div>
+<section id="preco" aria-label="Orçamento" hidden><div class="three"><label>Peso (g)<input id="cpeso" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Horas<input id="choras" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Minutos<input id="cmin" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
+<div id="luc" class="luc" role="group" aria-label="Lucro"><button data-l="50" aria-pressed="true">Lucro 50%</button><button data-l="100" aria-pressed="false">Lucro 100%</button></div>
 <div aria-live="polite"><div id="pf">R$ –</div><p id="pd"></p></div>
 <button class="pri" id="cuse" style="min-height:52px" disabled>Criar encomenda com este preço</button>
 <details><summary>Configurações</summary><div id="cg"><label>Preço por grama (R$)<input id="cfg-g" inputmode="decimal" autocomplete="off"></label><label>Preço por hora (R$)<input id="cfg-h" inputmode="decimal" autocomplete="off"></label><label>Valor fixo por impressão (R$)<input id="cfg-f" inputmode="decimal" autocomplete="off"></label><p id="ce" role="alert" hidden></p></div></details></section>
@@ -95,7 +96,10 @@ textarea{resize:vertical;min-height:84px}
 <label>Cliente<input id="cliente" maxlength="80" autocomplete="off" placeholder="Nome do cliente"></label>
 <label>O que vai imprimir<textarea id="item" maxlength="1000" placeholder="Peça, cor, tamanho, quantidade…"></textarea></label>
 <div class="pick" id="pick"><img id="prev" alt="Foto escolhida" hidden><input id="file" type="file" accept="image/*"><label class="btn" for="file" id="fl">Colocar foto</label><button type="button" id="rm" class="danger" hidden>Tirar foto</button></div>
+<div class="three"><label>Peso (g)<input id="peso" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Horas<input id="horas" inputmode="decimal" autocomplete="off" placeholder="0"></label><label>Minutos<input id="minutos" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
+<div id="flu" class="luc" role="group" aria-label="Como definir o valor"><button type="button" data-l="50">Lucro 50%</button><button type="button" data-l="100">Lucro 100%</button><button type="button" data-l="0">Outro valor</button></div>
 <div class="two"><label>Quantidade<input id="qtd" inputmode="numeric" autocomplete="off" maxlength="5"></label><label>Valor total (R$)<input id="valor" inputmode="decimal" autocomplete="off" placeholder="0,00"></label></div><div class="two"><label>Prazo de entrega<input id="prazo" type="date"></label><label id="pl">Pago em<input id="pagoEm" type="date"></label></div>
+<p class="note" id="fd" aria-live="polite"></p>
 <p id="err" role="alert" hidden></p>
 <button class="pri" id="save">Salvar</button>
 <button type="button" class="danger" id="del" hidden>Excluir encomenda</button></form></dialog>
@@ -142,11 +146,21 @@ function vendas(){const v=all.filter(o=>o.pago),m={};let q=0,t=0;
    rows.push(`<li><div class="row"><span>${n[0].toUpperCase()+n.slice(1)}</span><b>${money(x.t)}</b></div><div class="bar"><i style="width:${x.t/max*100}%"></i></div><span class="note">${pecas(x.q)}</span></li>`);d=new Date(d.getFullYear(),d.getMonth()-1,1)}}
  $('vm').innerHTML=rows.join('')||'<li>Nenhuma venda paga ainda. Marque uma encomenda como Pago e ela aparece aqui.</li>'}
 $('tabs').onclick=e=>{const t=e.target.closest('button')?.dataset.t;if(!t)return;tab=t;$('ped').hidden=$('add').hidden=t!=='ped';$('vendas').hidden=t!=='ven';$('copia').hidden=t!=='cop';$('preco').hidden=t!=='pre';for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.t===t)};
+// No cadastro: modo 50 ou 100 calcula o valor; 0 é o valor digitado à mão.
+let modo=50;const dec=n=>+n>0?String(n).replace('.',','):'';
+const marca=()=>{for(const b of $('flu').children)b.setAttribute('aria-pressed',+b.dataset.l===modo)};
+const medida=()=>({peso:num($('peso').value),tempo:num($('horas').value)+num($('minutos').value)/60});
+function detalhe(){const{peso,tempo}=medida(),v=cents($('valor').value);
+ $('fd').textContent=Number.isNaN(peso+tempo)?'Peso e tempo: use só números. Exemplo: 85,5':peso>0&&tempo>0?(c=>`Custo ${money(c)}`+(v>0?` · Lucro ${money(v-c)}`:''))(Math.round(custoDe(peso,tempo)*100)):modo?'Preencha o peso e o tempo de toda a impressão para calcular, ou digite o valor.':''}
+function valorAuto(){if(modo){const{peso,tempo}=medida();$('valor').value=peso>0&&tempo>0?(precoDe(custoDe(peso,tempo),modo)/100).toFixed(2).replace('.',','):''}detalhe()}
+for(const i of['peso','horas','minutos'])$(i).oninput=valorAuto;
+$('valor').oninput=()=>{modo=0;marca();detalhe()};
+$('flu').onclick=e=>{const l=e.target.closest('button')?.dataset.l;if(l===undefined)return;modo=+l;marca();valorAuto();if(!modo){$('valor').focus();$('valor').select()}};
 function showPhoto(){if(url)URL.revokeObjectURL(url);url=photo.blob?URL.createObjectURL(photo.blob):'';const s=url||okId(photo.id);$('prev').hidden=$('rm').hidden=!s;if(url){delete $('prev').dataset.p;$('prev').src=url}else if(s){$('prev').removeAttribute('src');$('prev').dataset.p=s;pics($('dlg'))}$('fl').textContent=s?'Trocar foto':'Colocar foto'}
 const err=t=>{$('err').textContent=t||'';$('err').hidden=!t};
 function open(o,vals){editing=o?.id||null;sure=false;err();photo={id:o?.foto||'',blob:null};
- $('ft').textContent=o?'Editar encomenda':'Nova encomenda';const f=vals||{cliente:o?.cliente||'',item:o?.item||'',valor:o?((+o.valor||0)/100).toFixed(2).replace('.',','):'',prazo:o?.prazo||'',qtd:o?qt(o):1,pagoEm:o?.pago?pagoEm(o):''};$('pl').hidden=!o?.pago;
- for(const k in f)if($(k))$(k).value=f[k];$('del').hidden=!o;$('del').textContent='Excluir encomenda';$('pick').hidden=!assets&&!photo.id;$('fl').hidden=!assets;showPhoto();if(!$('dlg').open)$('dlg').showModal()}
+ $('ft').textContent=o?'Editar encomenda':'Nova encomenda';const f=vals||{cliente:o?.cliente||'',item:o?.item||'',valor:o?((+o.valor||0)/100).toFixed(2).replace('.',','):'',prazo:o?.prazo||'',qtd:o?qt(o):1,pagoEm:o?.pago?pagoEm(o):'',peso:dec(o?.peso),horas:dec(o?.horas),minutos:dec(o?.minutos)};modo=vals?.lucro??(o?+o.lucro||0:50);$('pl').hidden=!o?.pago;
+ for(const k in f)if($(k))$(k).value=f[k];marca();detalhe();$('del').hidden=!o;$('del').textContent='Excluir encomenda';$('pick').hidden=!assets&&!photo.id;$('fl').hidden=!assets;showPhoto();if(!$('dlg').open)$('dlg').showModal()}
 async function shrink(file){const u=URL.createObjectURL(file);try{const i=new Image;i.src=u;await i.decode();const k=Math.min(1,1200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,i.naturalWidth*k);c.height=Math.max(1,i.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(!b)throw 0;return b}finally{URL.revokeObjectURL(u)}}
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('save').disabled=true;try{photo.blob=await shrink(f);err();showPhoto()}catch{err('Não consegui abrir essa foto. Tente outra.')}$('save').disabled=false};
 $('rm').onclick=()=>{photo={id:'',blob:null};showPhoto()};
@@ -160,9 +174,11 @@ $('form').onsubmit=async e=>{e.preventDefault();if($('save').disabled)return;
  if(!item&&!photo.blob&&!photo.id){err('Escreva o que vai imprimir ou coloque uma foto.');return $('item').focus()}
  if(Number.isNaN(valor)){err('Valor inválido. Exemplo: 45,50');return $('valor').focus()}
  if(!/^\d+$/.test(qs)||qtd<1){err('Quantidade inválida. Exemplo: 2');return $('qtd').focus()}
+ const peso=num($('peso').value),horas=num($('horas').value),minutos=num($('minutos').value);
+ if(Number.isNaN(peso+horas+minutos)){err('Peso ou tempo inválido. Exemplo: 85,5');return $('peso').focus()}
  lock(true);err();const old=all.find(o=>o.id===editing);let up='';
  try{if(photo.blob)up=(await assets.upload(photo.blob,{type:'image/jpeg'})).id;
-  const d={cliente,item,valor,prazo,qtd,foto:up||photo.id};if(old?.pago)d.pagoEm=$('pagoEm').value||pagoEm(old);
+  const d={cliente,item,valor,prazo,qtd,peso,horas,minutos,lucro:modo,foto:up||photo.id};if(old?.pago)d.pagoEm=$('pagoEm').value||pagoEm(old);
   if(editing)await db.doc('encomendas/'+editing).update(d);else await db.collection('encomendas').add({...d,pronto:false,entregue:false,pago:false,criado:Date.now()});
   if(old?.foto&&old.foto!==d.foto)dropAsset(old.foto);
   if(!editing&&!['abertas','fazer','todas'].includes(filt))filt='abertas';
@@ -182,12 +198,12 @@ render();
 const num=v=>{v=v.trim();if(!v)return 0;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');return /^(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
 const cfg={g:.17,h:2,f:13};let lucro=50,preco=0;
 try{const c=JSON.parse(localStorage.getItem('config-preco'));for(const k in cfg)if(Number.isFinite(c?.[k])&&c[k]>=0)cfg[k]=c[k]}catch{}
+// O 1e-9 evita que um erro de casa decimal suba o preço para o próximo múltiplo.
+const custoDe=(peso,tempo)=>peso*cfg.g+tempo*cfg.h+cfg.f,precoDe=(custo,l)=>Math.ceil(custo*(1+l/100)/5-1e-9)*500;
 function calc(){
  const peso=num($('cpeso').value),tempo=num($('choras').value)+num($('cmin').value)/60;preco=0;
  if(peso>0&&tempo>0){
-  const custo=peso*cfg.g+tempo*cfg.h+cfg.f;
-  // O 1e-9 evita que um erro de casa decimal suba o preço para o próximo múltiplo.
-  preco=Math.ceil(custo*(1+lucro/100)/5-1e-9)*500;
+  const custo=custoDe(peso,tempo);preco=precoDe(custo,lucro);
   const c=Math.round(custo*100);$('pd').textContent=`Custo ${money(c)} · Lucro ${money(preco-c)}`;
  }else $('pd').textContent=Number.isNaN(peso+tempo)?'Use só números. Exemplo: 85,5':'Preencha o peso e o tempo do Bambu Studio.';
  $('pf').textContent=preco?money(preco):'R$ –';$('cuse').disabled=!preco}
@@ -195,7 +211,7 @@ for(const i of['cpeso','choras','cmin'])$(i).oninput=calc;
 $('luc').onclick=e=>{const l=e.target.closest('button')?.dataset.l;if(!l)return;lucro=+l;for(const b of $('luc').children)b.setAttribute('aria-pressed',b.dataset.l===l);calc()};
 for(const k in cfg){const i=$('cfg-'+k);i.value=String(cfg[k]).replace('.',',');i.oninput=()=>{const n=i.value.trim()?num(i.value):NaN;$('ce').hidden=!Number.isNaN(n);if(Number.isNaN(n)){$('ce').textContent='Valor inválido. Continuo usando '+String(cfg[k]).replace('.',',')+'.';return}cfg[k]=n;try{localStorage.setItem('config-preco',JSON.stringify(cfg))}catch{}calc()};
  i.onblur=()=>{i.value=String(cfg[k]).replace('.',',');$('ce').hidden=true}}
-$('cuse').onclick=()=>{$('t-ped').click();open(null,{cliente:'',item:'',valor:(preco/100).toFixed(2).replace('.',','),prazo:'',qtd:1,pagoEm:''})};
+$('cuse').onclick=()=>{$('t-ped').click();open(null,{cliente:'',item:'',valor:(preco/100).toFixed(2).replace('.',','),prazo:'',qtd:1,pagoEm:'',peso:$('cpeso').value,horas:$('choras').value,minutos:$('cmin').value,lucro})};
 calc();
 const idb=new Promise((ok,no)=>{const q=indexedDB.open('encomendas3d',1);q.onupgradeneeded=()=>{q.result.createObjectStore('encomendas',{keyPath:'id'});q.result.createObjectStore('fotos',{keyPath:'id'})};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 idb.catch(()=>{});
@@ -227,7 +243,7 @@ $('exp').onclick=async()=>{$('exp').disabled=true;bm('');try{
 let inc=null;const impReset=()=>{inc=null;$('imp').textContent='Escolher arquivo'};
 $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;impReset();try{const j=JSON.parse(await f.text());if(j.app!=='encomendas3d'||!Array.isArray(j.encomendas)||!Array.isArray(j.fotos))throw 0;
  const T=v=>typeof v==='string'?v:'';
- const enc=j.encomendas.filter(o=>okId(o?.id)).map(o=>({id:o.id,cliente:T(o.cliente),item:T(o.item),valor:Math.max(0,Math.round(+o.valor)||0),prazo:T(o.prazo),qtd:qt(o),foto:okId(T(o.foto)),pronto:!!o.pronto,entregue:!!o.entregue,pago:!!o.pago,pagoEm:T(o.pagoEm),criado:+o.criado||Date.now()}));
+ const enc=j.encomendas.filter(o=>okId(o?.id)).map(o=>({id:o.id,cliente:T(o.cliente),item:T(o.item),valor:Math.max(0,Math.round(+o.valor)||0),prazo:T(o.prazo),qtd:qt(o),peso:Math.max(0,+o.peso||0),horas:Math.max(0,+o.horas||0),minutos:Math.max(0,+o.minutos||0),lucro:[50,100].includes(o.lucro)?o.lucro:0,foto:okId(T(o.foto)),pronto:!!o.pronto,entregue:!!o.entregue,pago:!!o.pago,pagoEm:T(o.pagoEm),criado:+o.criado||Date.now()}));
  const fotos=j.fotos.filter(o=>okId(o?.id)).map(o=>({id:o.id,buf:Uint8Array.from(atob(o.jpg),c=>c.charCodeAt(0)).buffer}));
  inc={enc,fotos};$('imp').textContent='Recuperar '+enc.length+(enc.length===1?' encomenda':' encomendas');bm('Toque no botão para confirmar. Encomendas repetidas voltam a ficar como estavam na cópia.')}catch{bm('Este arquivo não é uma cópia do Encomendas 3D.')}};
 $('imp').onclick=async()=>{if(!inc)return $('rf').click();$('imp').disabled=true;const x=inc;try{await tx(['encomendas','fotos'],'readwrite',s=>{for(const o of x.enc)s('encomendas').put(o);for(const f of x.fotos)s('fotos').put(f)});await load();bm('Pronto, encomendas recuperadas.')}catch(e){bm(fail(e))}impReset();$('imp').disabled=false};
