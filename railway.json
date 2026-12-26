@@ -1,0 +1,5 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": { "watchPatterns": ["servidor/**", "package.json", "railway.json"] },
+  "deploy": { "startCommand": "node servidor/server.js", "healthcheckPath": "/api/saude", "restartPolicyType": "ON_FAILURE" }
+}
