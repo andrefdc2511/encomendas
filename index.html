@@ -254,7 +254,7 @@ $('rf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
 $('imp').onclick=async()=>{if(!inc)return $('rf').click();$('imp').disabled=true;const x=inc;try{await tx(ESCRITA,'readwrite',s=>{for(const o of x.enc)s('encomendas').put(o);for(const f of x.fotos)s('fotos').put(f);fila(s,...x.fotos.map(f=>({t:'foto',id:f.id})),...x.enc.map(({id,...dados})=>({t:'put',id,dados})))});await load();sync();bm('Pronto, encomendas recuperadas.')}catch(e){bm(fail(e))}impReset();$('imp').disabled=false};
 $('hint').hidden=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
 // ---- Sincronização. O aparelho sempre salva primeiro nele mesmo; o servidor recebe a fila quando há internet.
-const API='';
+const API='https://encomendas-production-71543dc9.up.railway.app';
 let conta=null,rodando=false,denovo=false;const semFoto=new Set;
 async function api(rota,{corpo,metodo='POST',bruto}={}){
  const c=new AbortController,t=setTimeout(()=>c.abort(),30000);
